@@ -183,7 +183,7 @@ Toggles whether the `gamingsara` should be shown.
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x02</td>
+            <td rowspan=99>0x04</td>
             <td rowspan=99>Proxy</td>
             <td>Player</td>
             <td>Player</td>
@@ -208,7 +208,7 @@ Toggles whether the sara rank should be hidden (in global).
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x02</td>
+            <td rowspan=99>0x05</td>
             <td rowspan=99>Proxy</td>
             <td>Player</td>
             <td>Player</td>
@@ -233,7 +233,7 @@ Toggles whether the sara rank should be shown (in rankable servers).
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x02</td>
+            <td rowspan=99>0x06</td>
             <td rowspan=99>Proxy</td>
             <td>Player</td>
             <td>Player</td>
@@ -290,7 +290,7 @@ Sends a message to the player.
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x00</td>
+            <td rowspan=99>0x01</td>
             <td rowspan=99>Proxy</td>
             <td>UUID</td>
             <td>String</td>
