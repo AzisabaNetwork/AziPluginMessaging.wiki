@@ -97,9 +97,9 @@ Any groups that are not in the `rank` track will be denied.
             <td>Rank group name (this must be present in the `rank` track)</td>
         </tr>
         <tr>
+            <td>Target</td>
             <td>Player</td>
-            <td>Player</td>
-            <td>the target player to set the rank</td>
+            <td></td>
         </tr>
     </tbody>
 </table>
@@ -122,9 +122,9 @@ Grants `gamingsara` rank to the player. This action is irreversible.
         <tr>
             <td rowspan=99>0x02</td>
             <td rowspan=99>Proxy</td>
+            <td>Target</td>
             <td>Player</td>
-            <td>Player</td>
-            <td>the target player to grant the rank</td>
+            <td></td>
         </tr>
     </tbody>
 </table>
@@ -160,9 +160,9 @@ Possible values of `amount` (hardcoded):
             <td>See above</td>
         </tr>
         <tr>
+            <td>Target</td>
             <td>Player</td>
-            <td>Player</td>
-            <td>the target player to grant the rank</td>
+            <td></td>
         </tr>
     </tbody>
 </table>
@@ -185,7 +185,7 @@ Toggles whether the `gamingsara` should be shown.
         <tr>
             <td rowspan=99>0x04</td>
             <td rowspan=99>Proxy</td>
-            <td>Player</td>
+            <td>Target</td>
             <td>Player</td>
             <td></td>
         </tr>
@@ -210,7 +210,7 @@ Toggles whether the sara rank should be hidden (in global).
         <tr>
             <td rowspan=99>0x05</td>
             <td rowspan=99>Proxy</td>
-            <td>Player</td>
+            <td>Target</td>
             <td>Player</td>
             <td></td>
         </tr>
@@ -235,7 +235,7 @@ Toggles whether the sara rank should be shown (in rankable servers).
         <tr>
             <td rowspan=99>0x06</td>
             <td rowspan=99>Proxy</td>
-            <td>Player</td>
+            <td>Target</td>
             <td>Player</td>
             <td></td>
         </tr>
