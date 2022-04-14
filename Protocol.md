@@ -38,9 +38,11 @@ In AziPluginMessaging, the packets are communicated using plugin messages (as th
 All packets are sent **encrypted** except for Encryption Request (Proxybound) and Encryption Response (Serverbound).
 
 The encryption process:
-1. S→P: [Encryption Request](#encryption-request)
-2. P→S: [Encryption Response](#encryption-response)
-3. Server validates the response, and both enable encryption
+1. Player joins the server
+2. Server generates a keypair and a challenge token
+3. S→P: [Encryption Request](#encryption-request)
+4. P→S: Proxy generates a keypair, and sends [Encryption Response](#encryption-response)
+5. Server validates the response, and both enable encryption
 
 ### Proxybound
 
