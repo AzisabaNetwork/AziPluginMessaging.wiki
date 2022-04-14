@@ -1,0 +1,305 @@
+# Introduction
+
+In AziPluginMessaging, the packets are communicated using plugin messages (as the plugin name indicates).
+
+## Definitions
+
+### Player
+
+<table>
+    <thead>
+        <tr>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>UUID</td>
+            <td>String</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Has Username?</td>
+            <td>Boolean</td>
+            <td>If false, the next field is not present.</td>
+        </tr>
+        <tr>
+            <td>Username</td>
+            <td>String</td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+## Packets
+
+All packets are sent **encrypted** except for Encryption Request (Proxybound) and Encryption Response (Serverbound).
+
+The encryption process:
+1. S→P: [Encryption Request](#encryption-request)
+2. P→S: [Encryption Response](#encryption-response)
+3. Server validates the response, and both enable encryption
+
+### Proxybound
+
+#### Encryption Request
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x00</td>
+            <td rowspan=99>Proxy</td>
+            <td>Challenge Token</td>
+            <td>String</td>
+            <td>Challenge token to respond back to the server.</td>
+        </tr>
+        <tr>
+            <td>Public Key</td>
+            <td>String</td>
+            <td>Public key of the server</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Set Rank
+
+Sets the player's current rank on the server. If the player has multiple ranks, all other ranks will be removed.
+
+Any groups that are not in the `rank` track will be denied.
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x01</td>
+            <td rowspan=99>Proxy</td>
+            <td>Rank</td>
+            <td>String</td>
+            <td>Rank group name (this must be present in the `rank` track)</td>
+        </tr>
+        <tr>
+            <td>Player</td>
+            <td>Player</td>
+            <td>the target player to set the rank</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Give Gaming Sara
+
+Grants `gamingsara` rank to the player. This action is irreversible.
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x02</td>
+            <td rowspan=99>Proxy</td>
+            <td>Player</td>
+            <td>Player</td>
+            <td>the target player to grant the rank</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Give Sara
+
+Grants `(amount)sara` rank to the player. This action is irreversible.
+
+Possible values of `amount` (hardcoded):
+- 100
+- 500
+- 1000
+- 2000
+- 5000
+- 10000
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x03</td>
+            <td rowspan=99>Proxy</td>
+            <td>Amount</td>
+            <td>Int</td>
+            <td>See above</td>
+        </tr>
+        <tr>
+            <td>Player</td>
+            <td>Player</td>
+            <td>the target player to grant the rank</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Toggle Gaming Sara
+
+Toggles whether the `gamingsara` should be shown.
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x02</td>
+            <td rowspan=99>Proxy</td>
+            <td>Player</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+#### Toggle Sara (Hide)
+
+Toggles whether the sara rank should be hidden (in global).
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x02</td>
+            <td rowspan=99>Proxy</td>
+            <td>Player</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+#### Toggle Sara (Show)
+
+Toggles whether the sara rank should be shown (in rankable servers).
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x02</td>
+            <td rowspan=99>Proxy</td>
+            <td>Player</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+### Serverbound
+
+#### Encryption Response
+
+The proxy sends the response packet after the request packet was received.
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x00</td>
+            <td rowspan=99>Proxy</td>
+            <td>Challenge Token</td>
+            <td>String</td>
+            <td>Challenge token from Encryption Request packet. The encryption response fails if this does not match.</td>
+        </tr>
+        <tr>
+            <td>Public Key</td>
+            <td>String</td>
+            <td>Public key of the proxy.</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Action Response
+
+Sends a message to the player.
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x00</td>
+            <td rowspan=99>Proxy</td>
+            <td>UUID</td>
+            <td>String</td>
+            <td>UUID of the player to send message to.</td>
+        </tr>
+        <tr>
+            <td>Message</td>
+            <td>String</td>
+            <td>Legacy formatted message. Can contain section (\u00a7) character.</td>
+        </tr>
+    </tbody>
+</table>
