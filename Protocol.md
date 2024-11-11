@@ -396,6 +396,59 @@ Toggles whether the sara rank should be shown (in rankable servers).
     </tbody>
 </table>
 
+#### Punish
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x0B</td>
+            <td rowspan=99>Proxy</td>
+            <td>Target</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Sender</td>
+            <td>Player</td>
+            <td>Set to null UUID (`new UUID(0, 0)`) for console</td>
+        </tr>
+        <tr>
+            <td>Punishment Type</td>
+            <td>String</td>
+            <td>One of: BAN, TEMP_BAN, IP_BAN, TEMP_IP_BAN, MUTE, TEMP_MUTE, IP_MUTE, TEMP_IP_MUTE, WARNING, CAUTION, KICK, REVERT_PUNISHMENT</td>
+        </tr>
+        <tr>
+            <td>Reason</td>
+            <td>String</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Time</td>
+            <td>Integer</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Temporary</td>
+            <td>Boolean</td>
+            <td>If false (permanent), the next field is not present.</td>
+        </tr>
+        <tr>
+            <td>Time Unit</td>
+            <td>String</td>
+            <td>java.util.concurrent.TimeUnit</td>
+        </tr>
+    </tbody>
+</table>
+
 ### Serverbound
 
 #### Encryption Response
