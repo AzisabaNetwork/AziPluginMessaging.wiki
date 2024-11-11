@@ -382,7 +382,7 @@ Toggles whether the sara rank should be shown (in rankable servers).
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x0B</td>
+            <td rowspan=99>0x0C</td>
             <td rowspan=99>Proxy</td>
             <td>Target</td>
             <td>Player</td>
@@ -410,7 +410,7 @@ Toggles whether the sara rank should be shown (in rankable servers).
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x0B</td>
+            <td rowspan=99>0x0D</td>
             <td rowspan=99>Proxy</td>
             <td>Target</td>
             <td>Player</td>
