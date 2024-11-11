@@ -94,7 +94,7 @@ Any groups that are not in the `rank` track will be denied.
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x01</td>
+            <td rowspan=99>0x02</td>
             <td rowspan=99>Proxy</td>
             <td>Rank</td>
             <td>String</td>
@@ -124,7 +124,7 @@ Grants `gamingsara` rank to the player. This action is irreversible.
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x02</td>
+            <td rowspan=99>0x03</td>
             <td rowspan=99>Proxy</td>
             <td>Target</td>
             <td>Player</td>
@@ -157,7 +157,7 @@ Possible values of `amount` (hardcoded):
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x03</td>
+            <td rowspan=99>0x04</td>
             <td rowspan=99>Proxy</td>
             <td>Amount</td>
             <td>Int</td>
@@ -187,7 +187,7 @@ Toggles whether the `gamingsara` should be shown.
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x04</td>
+            <td rowspan=99>0x05</td>
             <td rowspan=99>Proxy</td>
             <td>Target</td>
             <td>Player</td>
@@ -212,7 +212,7 @@ Toggles whether the sara rank should be hidden (in global).
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x05</td>
+            <td rowspan=99>0x06</td>
             <td rowspan=99>Proxy</td>
             <td>Target</td>
             <td>Player</td>
@@ -237,11 +237,161 @@ Toggles whether the sara rank should be shown (in rankable servers).
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x06</td>
+            <td rowspan=99>0x07</td>
             <td rowspan=99>Proxy</td>
             <td>Target</td>
             <td>Player</td>
             <td></td>
+        </tr>
+    </tbody>
+</table>
+
+#### Set Prefix
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x08</td>
+            <td rowspan=99>Proxy</td>
+            <td>Target</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Global</td>
+            <td>Boolean</td>
+            <td>Set to true for global prefix, false for local prefix</td>
+        </tr>
+        <tr>
+            <td>Prefix</td>
+            <td>String</td>
+            <td>(New) prefix to set</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Clear Prefix
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x09</td>
+            <td rowspan=99>Proxy</td>
+            <td>Target</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Global</td>
+            <td>Boolean</td>
+            <td>Set to true for global prefix, false for local prefix</td>
+        </tr>
+        <tr>
+            <td>All</td>
+            <td>Boolean</td>
+            <td>Whether to remove ALL (including prefixes from global, other servers) prefix. When set to true, this field overrides the Global field.</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Give Nitro Sara
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x0A</td>
+            <td rowspan=99>Proxy</td>
+            <td>Target</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Time</td>
+            <td>Integer</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Unit</td>
+            <td>String</td>
+            <td>Enum name of `java.util.concurrent.TimeUnit`</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Toggle Nitro Sara
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x0B</td>
+            <td rowspan=99>Proxy</td>
+            <td>Target</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+#### Check Rank Expiration
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x0B</td>
+            <td rowspan=99>Proxy</td>
+            <td>Target</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Rank</td>
+            <td>String</td>
+            <td>Only `nitro` and `changenitro` is supported at this moment.</td>
         </tr>
     </tbody>
 </table>
@@ -265,7 +415,7 @@ The proxy sends the response packet after the request packet was received.
     <tbody>
         <tr>
             <td rowspan=99>0x00</td>
-            <td rowspan=99>Proxy</td>
+            <td rowspan=99>Server</td>
             <td>Challenge Token</td>
             <td>String</td>
             <td>Challenge token from Encryption Request packet. The encryption response fails if this does not match.</td>
@@ -294,8 +444,8 @@ Sends a message to the player.
     </thead>
     <tbody>
         <tr>
-            <td rowspan=99>0x01</td>
-            <td rowspan=99>Proxy</td>
+            <td rowspan=99>0x02</td>
+            <td rowspan=99>Server</td>
             <td>UUID</td>
             <td>String</td>
             <td>UUID of the player to send message to.</td>
@@ -304,6 +454,39 @@ Sends a message to the player.
             <td>Message</td>
             <td>String</td>
             <td>Legacy formatted message. Can contain section (\u00a7) character.</td>
+        </tr>
+    </tbody>
+</table>
+
+#### Check Rank Expiration
+
+<table>
+    <thead>
+        <tr>
+            <th>Packet ID</th>
+            <th>Bound To</th>
+            <th>Field Name</th>
+            <th>Field Type</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=99>0x03</td>
+            <td rowspan=99>Server</td>
+            <td>UUID</td>
+            <td>Player</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Rank</td>
+            <td>String</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Expires At</td>
+            <td>Long</td>
+            <td></td>
         </tr>
     </tbody>
 </table>
