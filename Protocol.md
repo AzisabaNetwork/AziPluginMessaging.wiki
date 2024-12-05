@@ -424,7 +424,7 @@ Toggles whether the sara rank should be shown (in rankable servers).
         <tr>
             <td>Punishment Type</td>
             <td>String</td>
-            <td>One of: BAN, TEMP_BAN, IP_BAN, TEMP_IP_BAN, MUTE, TEMP_MUTE, IP_MUTE, TEMP_IP_MUTE, WARNING, CAUTION, KICK, REVERT_PUNISHMENT</td>
+            <td>One of: BAN, TEMP_BAN, IP_BAN, TEMP_IP_BAN, MUTE, TEMP_MUTE, IP_MUTE, TEMP_IP_MUTE, WARNING, CAUTION, KICK</td>
         </tr>
         <tr>
             <td>Reason</td>
